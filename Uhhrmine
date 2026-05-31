@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Pineapple ❤️</title>
+
+<style>
+:root{
+    --red:#ff5e78;
+    --dark-red:#ff3f61;
+    --pink:#ffdbe4;
+    --white:#fff;
+    --shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#fff;
+}
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    transition:all .5s ease;
+}
+
+.screen.active{
+    display:flex;
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.next-btn{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:var(--dark-red);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:var(--shadow);
+}
+
+/* ---------------- SCREEN 1 ---------------- */
+
+#screen1{
+    background:linear-gradient(180deg,#ff6f6f,#ff8c8c);
+}
+
+.lock-container{
+    width:100%;
+    max-width:420px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.passcode{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.box{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    border:3px solid white;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:24px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    width:100%;
+}
+
+.key{
+    height:65px;
+    border-radius:18px;
+    background:#ff475f;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    box-shadow:var(--shadow);
+}
+
+.snoopy{
+    position:absolute;
+    bottom:10px;
+    text-align:center;
+    font-size:90px;
+}
+
+.flowers{
+    font-size:50px;
+    display:block;
+}
+
+/* ---------------- SCREEN 2 ---------------- */
+
+#screen2{
+    background:linear-gradient(180deg,#fff0f4,#ffdbe4);
+}
+
+.bunny{
+    font-size:110px;
+}
+
+.cake-small{
+    font-size:80px;
+}
+
+.typing{
+    margin-top:25px;
+    font-size:38px;
+    font-weight:bold;
+    color:#ff4b67;
+    text-align:center;
+    min-height:60px;
+}
+
+/* ---------------- SCREEN 3 ---------------- */
+
+#screen3{
+    background:#fff5f8;
+}
+
+.wish{
+    font-size:34px;
+    margin-bottom:20px;
+    color:#ff4b67;
+    font-weight:bold;
+}
+
+.cake{
+    position:relative;
+    margin-top:40px;
+}
+
+.layer{
+    background:linear-gradient(to right,#ff5370,#fff);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.layer1{
+    width:260px;
+    height:70px;
+}
+
+.layer2{
+    width:210px;
+    height:60px;
+    margin:auto;
+    margin-bottom:-8px;
+}
+
+.layer3{
+    width:150px;
+    height:50px;
+    margin:auto;
+    margin-bottom:-8px;
+}
+
+.candles{
+    position:absolute;
+    top:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    width:200px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+}
+
+.candle{
+    width:6px;
+    height:30px;
+    background:white;
+    margin:auto;
+    position:relative;
+}
+
+.flame{
+    width:10px;
+    height:14px;
+    background:orange;
+    border-radius:50% 50% 50% 50%;
+    position:absolute;
+    top:-12px;
+    left:-2px;
+    animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+.blow-btn{
+    margin-top:35px;
+    background:#ff4b67;
+    color:white;
+    padding:14px 25px;
+    border-radius:30px;
+    font-size:18px;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ---------------- SCREEN 4 ---------------- */
+
+#screen4{
+    background:linear-gradient(180deg,#fff0f4,#fff);
+}
+
+.gift-title{
+    font-size:28px;
+    text-align:center;
+    color:#ff4b67;
+    margin-bottom:30px;
+}
+
+.gifts{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gift{
+    width:110px;
+    height:110px;
+    background:white;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    cursor:pointer;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:450px;
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    animation:fade .5s ease;
+}
+
+.close{
+    float:right;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.letter{
+    margin-top:15px;
+    background:#fff7d8;
+    border-radius:20px;
+    padding:20px;
+    line-height:1.7;
+    font-family:cursive;
+}
+
+/* camera */
+
+.camera-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.camera{
+    width:220px;
+    height:170px;
+    background:#ff6d87;
+    border-radius:18px;
+    position:relative;
+}
+
+.lens{
+    width:70px;
+    height:70px;
+    background:#333;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.photo{
+    width:180px;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    position:relative;
+    margin-top:-20px;
+    transform:translateY(-180px);
+    opacity:0;
+    transition:1s;
+}
+
+.photo.show{
+    transform:translateY(20px);
+    opacity:1;
+}
+
+.photo img{
+    width:100%;
+    border-radius:10px;
+}
+
+.show-photo{
+    margin-top:15px;
+    background:#ff4b67;
+    color:white;
+    padding:10px 18px;
+    border-radius:20px;
+}
+
+/* youtube */
+
+.video-wrap{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+}
+
+.video-wrap iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:none;
+    border-radius:15px;
+}
+
+@media(max-width:500px){
+
+.typing{
+    font-size:30px;
+}
+
+.wish{
+    font-size:28px;
+}
+
+.gift{
+    width:95px;
+    height:95px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+<div class="lock-container">
+
+<div class="passcode">
+<div class="box" id="b1"></div>
+<div class="box" id="b2"></div>
+<div class="box" id="b3"></div>
+<div class="box" id="b4"></div>
+</div>
+
+<div class="keypad">
+
+<button class="key">1</button>
+<button class="key">2</button>
+<button class="key">3</button>
+
+<button class="key">4</button>
+<button class="key">5</button>
+<button class="key">6</button>
+
+<button class="key">7</button>
+<button class="key">8</button>
+<button class="key">9</button>
+
+<button class="key">❤️</button>
+<button class="key">0</button>
+<button class="key">#</button>
+
+</div>
+
+</div>
+
+<div class="snoopy">
+🐶
+<span class="flowers">💐</span>
+</div>
+
+</section>
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+<button class="next-btn" onclick="showScreen(3)">
+NEXT
+</button>
+
+<div class="bunny">
+🐰🎉
+</div>
+
+<div class="cake-small">
+🎂
+</div>
+
+<div class="typing" id="typing"></div>
+
+</section>
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+<div class="wish" id="wishText">
+Make a wish
+</div>
+
+<div class="cake">
+
+<div class="candles" id="candles"></div>
+
+<div class="layer layer3"></div>
+<div class="layer layer2"></div>
+<div class="layer layer1"></div>
+
+</div>
+
+<button class="blow-btn" onclick="blowCandles()">
+BLOW
+</button>
+
+<button
+class="next-btn hidden"
+id="cakeNext"
+onclick="showScreen(4)">
+NEXT
+</button>
+
+</section>
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+<div class="gift-title">
+These are for you! Choose one to open ❤️
+</div>
+
+<div class="gifts">
+
+<div class="gift" onclick="openModal('starModal')">
+⭐
+</div>
+
+<div class="gift" onclick="openModal('bottleModal')">
+🍾
+</div>
+
+<div class="gift" onclick="openModal('cameraModal')">
+📷
+</div>
+
+</div>
+
+</section>
+
+<!-- CAMERA MODAL -->
+
+<div class="modal" id="cameraModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal('cameraModal')">
+×
+</span>
+
+<h2>Instant Camera</h2>
+
+<div class="camera-box">
+
+<div class="camera">
+<div class="lens"></div>
+</div>
+
+<div class="photo" id="photo">
+
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600" alt="">
+
+<h3 style="margin-top:10px;">
+Who is this beautiful?? ❤️
+</h3>
+
+</div>
+
+<button class="show-photo" onclick="showPhoto()">
+See the picture
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTTLE MODAL -->
+
+<div class="modal" id="bottleModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal('bottleModal')">
+×
+</span>
+
+<h2>💌 A Little Love Letter</h2>
+
+<div class="letter">
+🐶❤️🐰<br><br>
+
+My Dearest Pineapple,<br><br>
+
+Happy Birthday to the sweetest,
+cutest and most beautiful girl in my world.
+
+Thank you for filling my days with laughter,
+warmth and happiness.
+
+I hope this year brings you endless smiles,
+beautiful memories and all the love your heart can hold.
+
+No matter what happens,
+I will always cheer for you,
+care for you,
+and treasure every moment with you.
+
+Happy 17th Birthday ❤️
+
+Love You Forever 🌸
+</div>
+
+</div>
+
+</div>
+
+<!-- STAR MODAL -->
+
+<div class="modal" id="starModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal('starModal')">
+×
+</span>
+
+<h2>Your Special Song ⭐</h2>
+
+<div class="video-wrap">
+
+<iframe
+src="https://www.youtube.com/embed/IgK5-PUeARg"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSCODE */
+
+let code="";
+const correct="0106";
+const boxes=document.querySelectorAll(".box");
+
+document.querySelectorAll(".key").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const val=btn.innerText;
+
+if(val==="❤️" || val==="#") return;
+
+if(code.length<4){
+
+code+=val;
+boxes[code.length-1].innerHTML="•";
+
+}
+
+if(code.length===4){
+
+setTimeout(()=>{
+
+if(code===correct){
+
+showScreen(2);
+startTyping();
+
+}else{
+
+boxes.forEach(b=>b.innerHTML="");
+code="";
+alert("Wrong Passcode ❤️");
+}
+
+},300);
+
+}
+
+});
+
+});
+
+/* SCREEN CHANGE */
+
+function showScreen(num){
+
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.remove("active");
+});
+
+document.getElementById("screen"+num)
+.classList.add("active");
+
+}
+
+/* TYPING */
+
+const message="HAPPY BIRTHDAY!";
+let index=0;
+
+function startTyping(){
+
+const target=document.getElementById("typing");
+target.innerHTML="";
+
+let typing=setInterval(()=>{
+
+target.innerHTML+=message[index];
+index++;
+
+if(index===message.length){
+clearInterval(typing);
+}
+
+},120);
+
+}
+
+/* CANDLES */
+
+const candleWrap=document.getElementById("candles");
+
+for(let i=0;i<17;i++){
+
+const c=document.createElement("div");
+c.className="candle";
+
+const f=document.createElement("div");
+f.className="flame";
+
+c.appendChild(f);
+candleWrap.appendChild(c);
+
+}
+
+/* BLOW */
+
+function blowCandles(){
+
+document.querySelectorAll(".flame").forEach(f=>{
+f.style.display="none";
+});
+
+document.getElementById("wishText").innerHTML=
+"Happy Birthday Pineapple ❤️";
+
+document.getElementById("cakeNext")
+.classList.remove("hidden");
+
+}
+
+/* MODALS */
+
+function openModal(id){
+
+document.getElementById(id).style.display="flex";
+
+}
+
+function closeModal(id){
+
+document.getElementById(id).style.display="none";
+
+}
+
+/* CAMERA */
+
+function showPhoto(){
+
+document.getElementById("photo")
+.classList.add("show");
+
+}
+
+</script>
+
+</body>
+</html>
